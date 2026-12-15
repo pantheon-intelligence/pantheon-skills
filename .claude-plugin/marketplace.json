@@ -1,0 +1,14 @@
+{
+  "name": "pantheon-skills",
+  "owner": { "name": "Pantheon Intelligence" },
+  "metadata": {
+    "description": "The Hephaestus skills pack. Product repos install a pinned tag of this repo."
+  },
+  "plugins": [
+    {
+      "name": "pantheon",
+      "source": "./",
+      "description": "Hephaestus skills pack for Aegis and Eris."
+    }
+  ]
+}
