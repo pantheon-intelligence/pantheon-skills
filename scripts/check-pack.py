@@ -9,6 +9,7 @@ Exits non-zero and lists every failure. Checks:
   3. Every SKILL.md has front matter whose name matches its folder.
   4. UPSTREAM.md accounts for every file, as-is files match their
      upstream blob, and every changed vendored skill says "Adapted from".
+  5. hooks/hooks.json parses and every script it runs exists.
 """
 import re
 import subprocess
@@ -129,6 +130,23 @@ for name in sorted(changed_skills):
     skill = SKILLS / name / "SKILL.md"
     if skill.exists() and "Adapted from " not in skill.read_text(encoding="utf-8"):
         fail(f"{rel(skill)}: changed from upstream but has no 'Adapted from' note")
+
+# 5. Hooks.
+import json
+hooks_file = ROOT / "hooks" / "hooks.json"
+if hooks_file.exists():
+    try:
+        hooks = json.loads(hooks_file.read_text(encoding="utf-8"))["hooks"]
+        for event, groups in hooks.items():
+            for group in groups:
+                for h in group["hooks"]:
+                    for arg in [h.get("command", "")] + h.get("args", []):
+                        if "${CLAUDE_PLUGIN_ROOT}/" in arg:
+                            target = ROOT / arg.split("${CLAUDE_PLUGIN_ROOT}/", 1)[1].split()[0].strip('"')
+                            if not target.exists():
+                                fail(f"hooks/hooks.json: {event} runs '{rel(target)}', which does not exist")
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        fail(f"hooks/hooks.json: unreadable ({type(e).__name__}: {e})")
 
 if failures:
     print(f"FAIL: {len(failures)} problem(s)")

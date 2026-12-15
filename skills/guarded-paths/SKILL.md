@@ -33,3 +33,5 @@ A diff touching a guarded path:
 ## Enforcement in the repo
 
 The gate is enforced outside the agent too: CODEOWNERS and branch protection require a human review on every guarded glob, and a CI check fails any PR touching one without a current zero-finding report. [enforcement.md](./enforcement.md) gives the CI check's spec and how to generate the CODEOWNERS lines. Both files are themselves guarded: propose them as a draft PR.
+
+The pack's own hooks hold the line inside Claude Code: an edit to a guarded file asks a human (and is refused in a headless run), and agent merges, approvals, `gh pr ready` on a guarded PR, and a guarded PR opened without `--draft --label guarded` are denied. They are a backstop, not the gate: a shell command that writes a file directly isn't checked, so CI and CODEOWNERS still decide.
