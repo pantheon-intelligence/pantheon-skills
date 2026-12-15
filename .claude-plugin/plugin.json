@@ -1,6 +1,6 @@
 {
   "name": "pantheon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hephaestus skills pack: a pinned subset of mattpocock/skills and pstack, plus Pantheon's security skills, for building Aegis and Eris.",
   "author": { "name": "Pantheon Intelligence" },
   "license": "MIT",

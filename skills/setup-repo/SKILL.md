@@ -39,6 +39,8 @@ Summarise what's present and missing, then take the sections in order: one secti
 
 **D. Model routing.** Write the defaults in [models.md](./models.md) without asking, unless the user wants to change a role.
 
+**E. Pack and hooks.** The pack's hooks (session context, the guarded-edit check and the PR gate) run wherever the plugin is enabled; nothing is copied into the repo. Recommend enabling it at **project** scope, pinned to a tag, so teammates and factory runs get the same version: `claude plugin marketplace add <pack-git-url>#<tag> --scope project`, then `claude plugin install pantheon@pantheon-skills --scope project`. Both write `.claude/settings.json`, which is guarded, so the user approves the write. The hooks need `python3` on the PATH: check `python3 --version` and say so if it fails.
+
 ## 3. Confirm and edit
 
 Show the user a draft of the `## Agent skills` block and of each `docs/agents/*.md` file. Let them edit before writing.
@@ -55,6 +57,7 @@ Edit `CLAUDE.md` if it exists, else `AGENTS.md`. If neither exists, ask which to
 - **Domain docs:** [single-context or multi-context]. See `docs/agents/domain.md`.
 - **Models:** see `docs/agents/models.md`.
 - **Guarded paths:** see `GUARDED.md` and `pantheon:guarded-paths`.
+- **Hooks:** the pantheon plugin, pinned in `.claude/settings.json`, asks before guarded edits and blocks agent merges.
 ```
 
 Then write the docs from the seed templates in this folder:
@@ -72,4 +75,4 @@ Tell the user setup is complete. They can edit `docs/agents/*.md` directly; reru
 
 ---
 
-Adapted from `setup-matt-pocock-skills` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e/skills/engineering/setup-matt-pocock-skills) (MIT). Changes: renamed; local markdown is the default tracker; GitLab, `triage`, `wayfinder` and `pr` support removed; labels always written; model routing and guarded paths added.
+Adapted from `setup-matt-pocock-skills` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e/skills/engineering/setup-matt-pocock-skills) (MIT). Changes: renamed; local markdown is the default tracker; GitLab, `triage`, `wayfinder` and `pr` support removed; labels always written; model routing, guarded paths and plugin hooks added.
